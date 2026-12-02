@@ -56,3 +56,63 @@
   font-weight: bold;
   color: var(--peligro);
 }
+.formulario-entrada-gasto__tipo,
+.formulario-entrada-gasto__botones {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .formulario-entrada-gasto__datos {
+    flex-direction: column;
+  }
+
+  /* "Agregar" va al lado del buscador, con la lupa en lugar del texto */
+  .formulario-entrada-gasto .barra-busqueda {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .formulario-entrada-gasto .barra-busqueda__envoltura {
+    flex: 1;
+    flex-basis: 0;
+    min-width: 0;
+  }
+
+  .formulario-entrada-gasto .barra-busqueda__campo {
+    min-width: 0;
+    gap: 8px;
+    padding: 0 12px;
+    background: var(--gris);
+    border-radius: 999px;
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .formulario-entrada-gasto .barra-busqueda__etiqueta {
+    gap: 0;
+    font-size: 0;
+  }
+
+  .formulario-entrada-gasto .barra-busqueda__etiqueta svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .formulario-entrada-gasto .barra-busqueda__input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    text-overflow: ellipsis;
+    background: transparent;
+  }
+
+  .formulario-entrada-gasto .barra-busqueda .boton-accion {
+    flex-shrink: 0;
+    align-self: stretch;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+}

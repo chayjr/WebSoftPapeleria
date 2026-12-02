@@ -9,6 +9,7 @@ import DatoResumen from "../../components/DatoResumen";
 import Aviso from "../../components/Aviso";
 import FormularioCategoria from "../../components/FormularioCategoria";
 import Paginacion from "../../components/Paginacion";
+import useEsMovil from "../../hooks/useEsMovil";
 
 import Loading from "../../components/Loading";
 
@@ -24,7 +25,8 @@ import "./GestionProductos.css";
 
 const BUSQUEDA_VALIDA = /^[^\p{C}]+$/u;
 const MAX_BUSQUEDA = 100;
-const PRODUCTOS_POR_PAGINA = 10;
+const PRODUCTOS_POR_PAGINA = 10; // escritorio y tablet
+const PRODUCTOS_POR_PAGINA_MOVIL = 5; // celular
 const ESTADOS = ["Activos", "Inactivos", "Todos"];
 
 const sinAcentos = (texto) =>
@@ -58,15 +60,18 @@ export default function GestionProductos() {
   const [cargando, setCargando] = useState(true);
   const [pagina, setPagina] = useState(1);
 
+  const esMovil = useEsMovil();
+  const porPagina = esMovil ? PRODUCTOS_POR_PAGINA_MOVIL : PRODUCTOS_POR_PAGINA;
+
   // El formulario de producto solo necesita los nombres
   const nombresCategorias = categorias.map((c) => c.nombre);
 
   // Paginación en el navegador sobre los productos cargados
-  const totalPaginas = Math.max(1, Math.ceil(productos.length / PRODUCTOS_POR_PAGINA));
+  const totalPaginas = Math.max(1, Math.ceil(productos.length / porPagina));
   const paginaActual = Math.min(pagina, totalPaginas);
   const productosPagina = productos.slice(
-    (paginaActual - 1) * PRODUCTOS_POR_PAGINA,
-    paginaActual * PRODUCTOS_POR_PAGINA
+    (paginaActual - 1) * porPagina,
+    paginaActual * porPagina
   );
 
   const mostrarError = (e) => setAviso({ mensaje: e.message, tipo: "error" });

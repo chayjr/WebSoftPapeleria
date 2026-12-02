@@ -1,9 +1,19 @@
 .barra-filtros {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 18px;
   background: var(--gris);
   padding: 16px;
+}
+
+/* En escritorio el panel no altera el diseño: sus campos son hijos de la barra */
+.barra-filtros__panel {
+  display: contents;
+}
+
+.barra-filtros__movil {
+  display: none;
 }
 
 .barra-filtros__etiqueta {
@@ -17,4 +27,72 @@
   border: none;
   padding: 8px 10px;
   font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .barra-filtros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  /* Fila con "Filtros" a la izquierda y "PDF" a la derecha */
+  .barra-filtros__movil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .barra-filtros__toggle,
+  .barra-filtros__pdf {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: var(--sombra-fuerte);
+    cursor: pointer;
+  }
+
+  .barra-filtros__toggle {
+    color: #fff;
+    background: var(--azul);
+  }
+
+  .barra-filtros__toggle[aria-expanded="true"] {
+    color: var(--verde);
+    background: var(--turquesa);
+  }
+
+  .barra-filtros__pdf {
+    color: var(--verde);
+    background: var(--verde-btn);
+  }
+
+  /* Los filtros están ocultos hasta pulsar "Filtros" */
+  .barra-filtros__panel {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .barra-filtros__panel--abierto {
+    display: flex;
+  }
+
+  .barra-filtros__pdf-escritorio {
+    display: none;
+  }
+
+  .barra-filtros__etiqueta,
+  .barra-filtros .filtro-select {
+    justify-content: space-between;
+  }
 }

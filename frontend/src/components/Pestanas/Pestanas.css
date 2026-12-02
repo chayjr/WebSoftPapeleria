@@ -26,3 +26,9 @@
 .pestanas__boton--activa {
   background: var(--turquesa);
 }
+@media (max-width: 600px) {
+  .pestanas {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

@@ -9,3 +9,8 @@
 .total-venta--destacado {
   font-size: 19px;
 }
+@media (max-width: 600px) {
+  .total-venta {
+    width: 100%;
+  }
+}

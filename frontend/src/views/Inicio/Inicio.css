@@ -52,3 +52,59 @@ a.inicio__tarjeta:hover {
 .inicio__icono {
   font-size: 36px;
 }
+/* Tablet y celular */
+@media (max-width: 900px) {
+  .inicio {
+    gap: 24px;
+    min-height: 0;
+    padding: 8px 0 24px;
+  }
+
+  .inicio__logo {
+    width: 130px;
+    height: 130px;
+  }
+
+  /* Tarjetas que se reparten el ancho disponible */
+  .inicio__menu {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+/* Celular: dos tarjetas por fila */
+@media (max-width: 600px) {
+  .inicio {
+    gap: 20px;
+  }
+
+  .inicio__logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .inicio__menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .inicio__tarjeta {
+    min-height: 120px;
+    padding: 14px 8px;
+    gap: 8px;
+    font-size: 12px;
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .inicio__icono {
+    font-size: 28px;
+  }
+}
+
+/* Celulares muy angostos: una tarjeta por fila */
+@media (max-width: 340px) {
+  .inicio__menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

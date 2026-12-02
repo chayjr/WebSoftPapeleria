@@ -3,10 +3,55 @@
   gap: 8px;
 }
 
+/* En todos los anchos, el título y el buscador de esta vista usan la misma sombra */
+.app__contenido:has(.gestion-productos__acciones) > .encabezado-pagina {
+  box-shadow: var(--sombra-fuerte);
+}
+
+.gestion-productos__acciones + .barra-busqueda {
+  margin-top: 12px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-fuerte);
+}
+
 .gestion-productos__filtro {
   width: 150px;
   border: none;
   padding: 10px;
   font-size: 13px;
   background: #fff;
+}
+
+@media (max-width: 600px) {
+  /* "Agregar producto" y "Agregar categoría" se reparten el ancho */
+  .gestion-productos__acciones .boton-accion {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  /* Buscador: el campo ocupa la primera fila; debajo, los dos filtros y "Buscar" */
+  .gestion-productos__acciones + .barra-busqueda {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .gestion-productos__acciones + .barra-busqueda .gestion-productos__filtro {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+
+  .gestion-productos__acciones + .barra-busqueda .boton-accion {
+    flex-shrink: 0;
+    min-width: 0;
+    padding: 11px 16px;
+    font-size: 11px;
+  }
 }

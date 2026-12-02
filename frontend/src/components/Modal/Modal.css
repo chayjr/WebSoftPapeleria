@@ -22,3 +22,15 @@
   font-size: 20px;
   color: var(--titulo);
 }
+/* Los modales altos se desplazan por dentro */
+.modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .modal {
+    padding: 16px;
+    max-width: 95%;
+  }
+}

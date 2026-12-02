@@ -10,3 +10,21 @@
   border-left: 6px solid var(--turquesa); /* Franja a la izquierda del título */
   box-shadow: var(--sombra);  /* Sombra del encabezado */
 }
+/* Deja espacio a la derecha para el botón del menú */
+@media (max-width: 900px) {
+  .encabezado-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    padding: 10px 68px 10px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .encabezado-pagina {
+    font-size: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--sombra-fuerte);
+  }
+}

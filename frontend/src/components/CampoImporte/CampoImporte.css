@@ -18,3 +18,9 @@
   font-size: 13px;
   background: var(--gris);
 }
+@media (max-width: 600px) {
+  .campo-importe {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { FaChevronLeft } from "react-icons/fa";
 import EncabezadoPagina from "../../components/EncabezadoPagina";
 import BotonAccion from "../../components/BotonAccion";
 import Pestanas from "../../components/Pestanas";
@@ -14,6 +15,7 @@ import {
   actualizarUsuario,
   cambiarEstadoUsuario,
 } from "../../api/usuarios";
+import "./GestionUsuarios.css";
 
 const PESTANAS = ["Lista de usuarios", "Historial de cambios"];
 
@@ -75,20 +77,58 @@ export default function GestionUsuarios() {
     }
   };
 
+  const enHistorial = pestana === PESTANAS[1];
+
   return (
     <>
-      <EncabezadoPagina titulo="Usuarios" />
+      <EncabezadoPagina
+        titulo={
+          <span className="usuarios__titulo">
+            {enHistorial ? (
+              <>
+                <span className="usuarios__titulo-escritorio">Usuarios</span>
+                <span className="usuarios__titulo-celular">Historial de usuarios</span>
+              </>
+            ) : (
+              "Usuarios"
+            )}
+          </span>
+        }
+      />
+      {/* Flecha para regresar a la lista (solo en celular) */}
+      {enHistorial && (
+        <button
+          type="button"
+          className="usuarios__volver"
+          aria-label="Volver a la lista de usuarios"
+          onClick={() => setPestana(PESTANAS[0])}
+        >
+          <FaChevronLeft />
+        </button>
+      )}
       <Pestanas opciones={PESTANAS} activa={pestana} onCambiar={setPestana} />
       <Aviso mensaje={error} onCerrar={() => setError("")} />
 
       {pestana === PESTANAS[0] && (
         <>
-          <BotonAccion
-            texto="Agregar usuario"
-            variante="azul"
-            activo={modalAbierto && !usuarioEditando}
-            onClick={abrirAgregar}
-          />
+          <div className="usuarios__barra">
+            <h2 className="usuarios__subtitulo">Lista usuarios</h2>
+            <div className="usuarios__ver-historial">
+              <BotonAccion
+                texto="Ver historial"
+                variante="turquesa"
+                onClick={() => setPestana(PESTANAS[1])}
+              />
+            </div>
+            <div className="usuarios__agregar">
+              <BotonAccion
+                texto="Agregar usuario"
+                variante="azul"
+                activo={modalAbierto && !usuarioEditando}
+                onClick={abrirAgregar}
+              />
+            </div>
+          </div>
           {cargando ? (
             <Loading mensaje="Cargando usuarios..." />
           ) : (

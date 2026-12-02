@@ -1,0 +1,148 @@
+/* En todos los anchos, el título y los filtros usan la sombra oscura */
+.app__contenido:has(.usuarios__titulo) > .encabezado-pagina {
+  box-shadow: var(--sombra-fuerte);
+}
+
+.app__contenido:has(.usuarios__titulo) > .barra-filtros {
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-fuerte);
+}
+
+/* Elementos que solo se ven en celular */
+.usuarios__volver,
+.usuarios__subtitulo,
+.usuarios__ver-historial,
+.usuarios__titulo-celular,
+.historial__subtitulo {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* Las pestañas se cambian por "Ver historial" y la flecha de regreso */
+  .app__contenido:has(.usuarios__titulo) > .pestanas,
+  .usuarios__titulo-escritorio {
+    display: none;
+  }
+
+  .usuarios__titulo-celular {
+    display: inline;
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .encabezado-pagina {
+    padding: 10px 68px;
+  }
+
+  .usuarios__volver {
+    display: flex;
+    position: absolute;
+    top: 30px;
+    left: 28px;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    color: #fff;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* Lista: subtítulo y "Ver historial" en una línea; debajo "Agregar usuario" */
+  .usuarios__barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 10px;
+  }
+
+  .usuarios__subtitulo,
+  .historial__subtitulo {
+    display: block;
+    margin: 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--titulo);
+  }
+
+  .usuarios__ver-historial {
+    display: block;
+  }
+
+  .usuarios__agregar {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+
+  .usuarios__barra .boton-accion {
+    padding: 13px 16px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .usuarios__agregar .boton-accion {
+    flex: 1;
+  }
+
+  /* Filtros del historial: dos fechas, tres listas y botones */
+  .app__contenido:has(.usuarios__titulo) > .aviso {
+    margin: 0 0 12px;
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .barra-filtros__etiqueta,
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .filtro-select {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    font-weight: bold;
+    color: var(--titulo);
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .barra-filtros__etiqueta {
+    grid-column: span 3;
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .filtro-select {
+    grid-column: span 2;
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .barra-filtros__fecha,
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .filtro-select__lista {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 6px;
+    background: var(--gris);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* La cuadrícula solo aparece cuando se abre el panel de filtros */
+  .app__contenido:has(.usuarios__titulo) > .barra-filtros .barra-filtros__panel--abierto {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .historial__subtitulo {
+    margin-top: 22px;
+  }
+}

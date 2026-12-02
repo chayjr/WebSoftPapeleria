@@ -76,3 +76,19 @@
   white-space: nowrap;
   font-weight: bold;
 }
+@media (max-width: 600px) {
+  .barra-busqueda {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  /* El buscador ocupa toda la fila y los botones pasan debajo */
+  .barra-busqueda__envoltura {
+    flex-basis: 100%;
+  }
+
+  .barra-busqueda__campo,
+  .barra-busqueda__input {
+    min-width: 0;
+  }
+}

@@ -33,6 +33,7 @@
 .tabla-productos tr.tabla-productos__fila--bajo:hover td {
   background: var(--alerta-hover);
 }
+
 .tabla-productos__fila--inactivo td {
   background: var(--gris);
   color: #777;
@@ -48,4 +49,198 @@
   font-size: 11px;
   font-weight: bold;
   color: #777;
+}
+
+/* El menú de 3 puntos y los textos de la lista no se ven en la tabla */
+.tabla-productos__menu,
+.tabla-productos__solo-lista {
+  display: none;
+}
+
+/* En celular la tabla se muestra como una lista de tarjetas */
+@media (max-width: 600px) {
+  /* Permite que el desplegable sobresalga de la lista sin recortarse */
+  .tabla-contenedor:has(> .tabla-productos) {
+    overflow: visible;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 16px;
+    box-shadow: none;
+  }
+
+  .tabla-productos thead,
+  .tabla-productos__acciones {
+    display: none;
+  }
+
+  .tabla-productos__solo-lista {
+    display: inline;
+  }
+
+  .tabla-productos tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /*  Código    | Categoría
+      Nombre    | Precio | ⋮
+      Cantidad  | Precio | ⋮  */
+  .tabla-productos tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "id categoria categoria"
+      "nombre precio opciones"
+      "cantidad precio opciones";
+    align-items: center;
+    background: var(--gris);
+    border: 2px solid transparent;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  /* Stock bajo: toda la tarjeta en rojo, como en la tabla de escritorio */
+  .tabla-productos tr.tabla-productos__fila--bajo {
+    background: var(--alerta-fondo);
+  }
+
+  /* Inactivo: gris y borde punteado */
+  .tabla-productos tr.tabla-productos__fila--inactivo {
+    border: 2px dashed var(--borde);
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td:not(.columna-id) {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+  }
+
+  /* Código y categoría en un tono tenue */
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__codigo,
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__categoria {
+    padding: 10px 14px 2px;
+    color: rgba(30, 58, 95, 0.65);
+    font-size: 12px;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__codigo {
+    grid-area: id;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__categoria {
+    grid-area: categoria;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__nombre {
+    grid-area: nombre;
+    padding: 0 14px;
+    font-size: 19px;
+    color: #111;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__cantidad {
+    grid-area: cantidad;
+    padding: 4px 14px 12px;
+    font-size: 13px;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__precio {
+    grid-area: precio;
+    font-size: 19px;
+    color: #111;
+    padding: 0 8px 8px;
+    font-weight: bold;
+  }
+
+  .tabla-contenedor > .tabla.tabla-productos tbody tr td.tabla-productos__opciones {
+    grid-area: opciones;
+    padding: 0 8px 8px 0;
+  }
+
+  .tabla-productos__alerta {
+    display: inline-block;
+    margin: 0 0 0 8px;
+    padding: 2px 8px;
+    background: var(--peligro-fondo);
+    border-radius: 4px;
+  }
+
+  /* "Inactivo" junto al nombre, como la etiqueta de stock bajo */
+  .tabla-productos__estado {
+    display: inline-block;
+    margin: 0 0 0 8px;
+    padding: 2px 8px;
+    background: var(--borde-suave);
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+
+  .tabla-productos__menu {
+    display: block;
+    position: relative;
+  }
+
+  /* Mismo estilo que el botón del menú */
+  .tabla-productos__puntos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    color: #fff;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+  }
+
+  /* Abierto: amarillo, como los botones y pestañas activos */
+  .tabla-productos__puntos[aria-expanded="true"] {
+    color: var(--verde);
+    background: var(--turquesa);
+  }
+
+  .tabla-productos__puntos:focus-visible {
+    outline: 3px solid rgba(47, 93, 140, 0.4);
+    outline-offset: 2px;
+  }
+
+  .tabla-productos__fuera {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+  }
+
+  .tabla-productos__desplegable {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 170px;
+    padding: 10px;
+    background: var(--gris);
+    border: 2px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+
+  .tabla-productos__desplegable .boton-accion {
+    padding: 12px 16px;
+  }
 }

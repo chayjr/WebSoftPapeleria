@@ -19,6 +19,7 @@
   --fondo: #f6f4ef;
   --radio: 10px;
   --sombra: 0 2px 8px rgba(30, 58, 95, 0.12);
+  --sombra-fuerte: 0 3px 10px rgba(30, 58, 95, 0.35); /* celular: tarjetas, buscador y títulos */
 }
 
 * {
@@ -83,4 +84,18 @@ body {
 .tabla__eliminar:hover {
   background: var(--peligro-fondo);
   color: var(--peligro);
+}
+
+/* Las tablas se pueden deslizar hacia los lados si no caben */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .tabla-contenedor > .tabla {
+    width: 100%;
+    min-width: 700px;
+  }
 }

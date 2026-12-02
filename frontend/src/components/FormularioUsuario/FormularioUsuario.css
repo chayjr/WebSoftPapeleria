@@ -63,3 +63,12 @@
   font-weight: normal;
   color: #555;
 }
+.formulario-usuario__botones {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .formulario-usuario__permisos {
+    grid-template-columns: 1fr;
+  }
+}

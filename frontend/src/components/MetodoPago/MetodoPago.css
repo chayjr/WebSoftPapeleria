@@ -16,3 +16,8 @@
   font-size: 14px;
   cursor: pointer;
 }
+@media (max-width: 600px) {
+  .metodo-pago {
+    width: 100%;
+  }
+}

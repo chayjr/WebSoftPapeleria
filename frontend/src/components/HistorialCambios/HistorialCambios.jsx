@@ -73,10 +73,28 @@ export default function HistorialCambios() {
   };
 
   useEffect(() => {
-    listarUsuarios().then(setUsuarios).catch(() => {});
-    consultar();
+    let vigente = true;
+    async function cargarInicial() {
+      try {
+        const [lista, resultado] = await Promise.all([
+          listarUsuarios().catch(() => []),
+          listarHistorial({ offset: 0 }),
+        ]);
+        if (!vigente) return;
+        setUsuarios(lista);
+        setMovimientos(resultado.items);
+        setTotal(resultado.total);
+      } catch (e) {
+        if (vigente) setAviso({ mensaje: e.message, tipo: "error" });
+      } finally {
+        if (vigente) setCargando(false);
+      }
+    }
+    cargarInicial();
+    return () => {
+      vigente = false;
+    };
   }, []);
-
   const nombreDe = (id) => usuarios.find((u) => u.id === id)?.nombre ?? id ?? "—";
 
   const filtrar = () => {
@@ -177,7 +195,7 @@ export default function HistorialCambios() {
           onCambiar={setTabla}
         />
       </BarraFiltros>
-
+       <h2 className="historial__subtitulo">Historial usuarios</h2>
       {cargando ? (
         <Loading mensaje="Cargando historial..." />
       ) : (

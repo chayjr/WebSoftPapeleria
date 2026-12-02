@@ -11,13 +11,15 @@ import Loading from "../../components/Loading";
 import Paginacion from "../../components/Paginacion";
 import { listarGastos, crearGasto } from "../../api/gastos";
 import { listarProductos, actualizarProducto } from "../../api/inventario";
+import useEsMovil from "../../hooks/useEsMovil";
 import "./EntradaGastos.css";
 
 const COMPRA = "Compra de mercancía";
 const GASTO = "Gasto general";
 const FILTROS = ["Todos", COMPRA, GASTO];
 const TIPO_API = { [COMPRA]: "entrada", [GASTO]: "gasto" }; // "Todos" = sin filtro
-const REGISTROS_POR_PAGINA = 10;
+const REGISTROS_POR_PAGINA = 10; // escritorio y tablet
+const REGISTROS_POR_PAGINA_MOVIL = 5; // celular
 
 // Convierte lo que manda el backend a lo que ya usa la tabla
 const adaptarGasto = (g) => ({
@@ -49,6 +51,8 @@ export default function EntradaGastos() {
   const [recarga, setRecarga] = useState(0);
   const [cargando, setCargando] = useState(true);
   const [pagina, setPagina] = useState(1);
+  const esMovil = useEsMovil();
+  const porPagina = esMovil ? REGISTROS_POR_PAGINA_MOVIL : REGISTROS_POR_PAGINA;
 
   // Registros: se piden al abrir, al cambiar de pestaña y tras guardar
   useEffect(() => {
@@ -79,12 +83,12 @@ export default function EntradaGastos() {
     cargar();
   }, [recarga]);
 
-  // Paginación en el navegador sobre los registros cargados
-  const totalPaginas = Math.max(1, Math.ceil(registros.length / REGISTROS_POR_PAGINA));
+  /// Paginación en el navegador sobre los registros cargados
+  const totalPaginas = Math.max(1, Math.ceil(registros.length / porPagina));
   const paginaActual = Math.min(pagina, totalPaginas);
   const registrosPagina = registros.slice(
-    (paginaActual - 1) * REGISTROS_POR_PAGINA,
-    paginaActual * REGISTROS_POR_PAGINA
+    (paginaActual - 1) * porPagina,
+    paginaActual * porPagina
   );
 
   // El total usa todos los registros del filtro, no solo la página visible
@@ -176,8 +180,9 @@ export default function EntradaGastos() {
               onCambiar={setPagina}
             />
           )}
-          <TotalVenta etiqueta="Total mostrado" monto={totalMostrado} destacado />
-          <p className="entrada-gastos__nota">No incluye registros anulados</p>
+          <div className="entrada-gastos__resumen">
+            <TotalVenta etiqueta="Total mostrado" monto={totalMostrado} destacado />
+          </div>
         </>
       )}
       {modalAbierto && (

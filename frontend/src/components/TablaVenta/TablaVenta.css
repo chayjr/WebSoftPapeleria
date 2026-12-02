@@ -17,3 +17,156 @@
   text-align: center;
   background: var(--gris);
 }
+
+@media (max-width: 900px) {
+  .tabla-contenedor > .tabla.tabla-venta {
+    min-width: 600px;
+  }
+}
+
+/* Controles que solo se usan en la lista de celular */
+.tabla-venta__paso,
+.tabla-venta__moneda,
+.tabla__eliminar .tabla-venta__icono-lista {
+  display: none;
+}
+
+/* En celular la venta se muestra como una lista de tarjetas */
+@media (max-width: 600px) {
+  .tabla-contenedor:has(> .tabla-venta) {
+    overflow: visible;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  .tabla-venta thead,
+  .tabla__eliminar .tabla-venta__icono-tabla {
+    display: none;
+  }
+
+  .tabla-venta__moneda {
+    display: inline;
+  }
+
+  .tabla__eliminar .tabla-venta__icono-lista {
+    display: block;
+  }
+
+  .tabla-venta tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /*  Nombre            | Código
+      − cantidad +      | Subtotal | ⊗  */
+  .tabla-venta tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "nombre codigo codigo"
+      "control subtotal quitar";
+    align-items: center;
+    gap: 10px 8px;
+    padding: 12px 12px 12px 14px;
+    background: var(--gris);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td:not(.columna-id) {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__precio {
+    display: none;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__nombre {
+    grid-area: nombre;
+    font-size: 17px;
+    font-weight: bold;
+    color: #111;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__codigo {
+    grid-area: codigo;
+    align-self: start;
+    justify-self: end;
+    font-size: 12px;
+    color: rgba(30, 58, 95, 0.65);
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__control {
+    grid-area: control;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__subtotal {
+    grid-area: subtotal;
+    font-size: 17px;
+    font-weight: bold;
+    color: #111;
+  }
+
+  .tabla-contenedor > .tabla.tabla-venta tbody tr td.tabla-venta__quitar {
+    grid-area: quitar;
+  }
+
+  .tabla-venta__paso {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+  }
+
+  .tabla-venta__paso:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tabla-venta .tabla-venta__cantidad {
+    width: 46px;
+    padding: 6px 0;
+    font-size: 16px;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    appearance: textfield;
+  }
+
+  .tabla-venta__cantidad::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  .tabla-venta .tabla__eliminar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    color: var(--peligro);
+  }
+}

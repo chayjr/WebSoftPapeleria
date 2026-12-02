@@ -104,3 +104,104 @@
   filter: none;
   transform: none;
 }
+/* En escritorio el menú se ve igual que antes */
+.menu-lateral__contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.menu-lateral__hamburguesa,
+.menu-lateral__fondo {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Cerrado: solo se ve el botón, dentro del título y a la derecha */
+  .menu-lateral {
+    position: absolute;
+    top: 30px; /* centrado en el título de 72px */
+    right: 28px;
+    z-index: 90;
+    width: auto;
+    padding: 0;
+    gap: 12px;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Abierto: panel lateral por encima del contenido */
+  .menu-lateral--abierto {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: min(280px, 85vw);
+    padding: 12px 16px;
+    overflow-y: auto;
+    background-color: var(--verde);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.2));
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .menu-lateral__fondo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .menu-lateral__encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .menu-lateral--abierto .menu-lateral__encabezado {
+    justify-content: space-between;
+  }
+
+  .menu-lateral__titulo {
+    display: none;
+    padding-bottom: 0;
+    border-bottom: none;
+    font-size: 16px;
+  }
+
+  .menu-lateral--abierto .menu-lateral__titulo {
+    display: block;
+  }
+
+  .menu-lateral__hamburguesa {
+    display: flex;
+    flex-shrink: 0;
+    padding: 12px;
+    font-size: 20px;
+    color: #fff;
+    background: var(--azul);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .menu-lateral__contenido {
+    display: none;
+    gap: 10px;
+  }
+
+  .menu-lateral__contenido--abierto {
+    display: flex;
+  }
+
+  .menu-lateral__item {
+    padding: 14px;
+  }
+
+  .menu-lateral__usuario {
+    padding: 12px 10px;
+  }
+}

@@ -3,3 +3,8 @@
   margin: 12px auto;
   font-size: 14px;
 }
+@media (max-width: 600px) {
+  .dato-resumen {
+    width: 100%;
+  }
+}

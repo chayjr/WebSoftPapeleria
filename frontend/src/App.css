@@ -8,3 +8,17 @@
   padding: 30px;
   overflow-x: auto;
 }
+/* Evita que una tabla ancha ensanche toda la página */
+.app__contenido {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  /* Referencia para colocar el botón del menú sobre el título */
+  .app {
+    position: relative;
+  }
+
+  .app__contenido {
+    padding: 16px;
+  }
+}

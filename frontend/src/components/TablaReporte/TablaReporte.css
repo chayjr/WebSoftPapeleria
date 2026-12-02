@@ -7,3 +7,88 @@
 .tabla-reporte td {
   padding: 12px 10px;
 }
+
+@media (max-width: 900px) {
+  .tabla-contenedor > .tabla.tabla-reporte {
+    min-width: 560px;
+  }
+}
+
+/* En celular cada venta es una tarjeta */
+@media (max-width: 600px) {
+  .tabla-contenedor:has(> .tabla-reporte) {
+    overflow: visible;
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  .tabla-reporte thead {
+    display: none;
+  }
+
+  .tabla-reporte tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /*  Código    | Total
+      Fecha     | Total
+      Productos | Total  */
+  .tabla-reporte tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "codigo monto"
+      "fecha monto"
+      "productos monto";
+    align-items: center;
+    column-gap: 10px;
+    padding: 12px 14px;
+    background: var(--gris);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte tbody tr td:not(.columna-id) {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte tbody tr td.tabla-reporte__codigo {
+    grid-area: codigo;
+    font-size: 15px;
+    font-weight: bold;
+    color: #111;
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte tbody tr td.tabla-reporte__fecha {
+    grid-area: fecha;
+    font-size: 12px;
+    color: rgba(30, 58, 95, 0.75);
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte tbody tr td.tabla-reporte__productos {
+    grid-area: productos;
+    margin-top: 3px;
+    font-size: 13px;
+  }
+
+  .tabla-contenedor > .tabla.tabla-reporte tbody tr td.tabla-reporte__total {
+    grid-area: monto;
+    font-size: 18px;
+    font-weight: bold;
+    color: #111;
+    white-space: nowrap;
+  }
+}

@@ -11,3 +11,100 @@
   width: 88%;
   margin: 20px auto 0;
 }
+
+/* En todos los anchos, el título y los filtros usan la sombra oscura */
+.app__contenido:has(.reporte__seccion) > .encabezado-pagina,
+.app__contenido:has(.reporte__volver) > .encabezado-pagina {
+  box-shadow: var(--sombra-fuerte);
+}
+
+.app__contenido:has(.reporte__seccion) > .barra-filtros {
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-fuerte);
+}
+
+@media (max-width: 600px) {
+  .reporte__seccion {
+    width: 100%;
+    margin: 22px 0 10px;
+    font-size: 16px;
+  }
+
+  /* "Volver a bajo stock" ocupa todo el ancho */
+  .reporte__volver {
+    width: 100%;
+    margin: 16px 0 0;
+  }
+
+  .reporte__volver .boton-accion {
+    flex: 1;
+    padding: 14px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .app__contenido:has(.reporte__seccion) > .aviso {
+    margin: 0 0 12px;
+  }
+
+  /* Filtros: fila "Filtros / PDF" y, al abrir, las fechas en dos columnas */
+  .app__contenido:has(.reporte__seccion) > .barra-filtros {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .app__contenido:has(.reporte__seccion) > .barra-filtros .barra-filtros__panel--abierto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .app__contenido:has(.reporte__seccion) > .barra-filtros .barra-filtros__etiqueta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    font-weight: bold;
+    color: var(--titulo);
+  }
+
+  .app__contenido:has(.reporte__seccion) > .barra-filtros .barra-filtros__fecha {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 8px;
+    background: var(--gris);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .app__contenido:has(.reporte__seccion) > .barra-filtros .boton-accion {
+    grid-column: 1 / -1;
+    padding: 15px;
+    font-size: 14px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .app__contenido:has(.reporte__seccion) > .resumen-periodo {
+    margin-top: 18px;
+    padding: 4px 14px;
+    background: var(--gris);
+    border: none;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .app__contenido:has(.reporte__seccion) > .resumen-periodo .total-venta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+
+  .app__contenido:has(.reporte__seccion) > .resumen-periodo .total-venta--destacado {
+    font-size: 16px;
+  }
+}

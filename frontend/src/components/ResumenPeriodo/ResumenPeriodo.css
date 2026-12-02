@@ -7,3 +7,9 @@
 .resumen-periodo .total-venta {
   width: 100%;
 }
+
+@media (max-width: 600px) {
+  .resumen-periodo {
+    width: 100%;
+  }
+}

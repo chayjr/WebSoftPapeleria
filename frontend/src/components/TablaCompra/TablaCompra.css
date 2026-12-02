@@ -17,3 +17,161 @@
   text-align: center;
   background: var(--gris);
 }
+
+@media (max-width: 900px) {
+  .tabla-contenedor > .tabla.tabla-compra {
+    min-width: 800px;
+  }
+}
+
+/* Textos e iconos que solo se usan en la lista de celular */
+.tabla-compra__solo-lista,
+.tabla__eliminar .tabla-compra__icono-lista {
+  display: none;
+}
+
+/* En celular cada producto de la compra es una tarjeta */
+@media (max-width: 600px) {
+  .tabla-contenedor:has(> .tabla-compra) {
+    overflow: visible;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  .tabla-compra thead,
+  .tabla__eliminar .tabla-compra__icono-tabla {
+    display: none;
+  }
+
+  .tabla__eliminar .tabla-compra__icono-lista {
+    display: block;
+  }
+
+  .tabla-compra tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /*  Nombre                      | ⊗
+      Stock actual | Precio actual
+      Cantidad | Mayoreo | Nuevo
+      Subtotal                       */
+  .tabla-compra tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "nombre nombre nombre nombre nombre quitar"
+      "stock stock stock actual actual actual"
+      "cantidad cantidad costo costo nuevo nuevo"
+      "subtotal subtotal subtotal subtotal subtotal subtotal";
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    background: var(--gris);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td:not(.columna-id) {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__nombre {
+    grid-area: nombre;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__stock {
+    grid-area: stock;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__actual {
+    grid-area: actual;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__cantidad {
+    grid-area: cantidad;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__costo {
+    grid-area: costo;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__nuevo {
+    grid-area: nuevo;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__subtotal {
+    grid-area: subtotal;
+    text-align: right;
+    font-size: 16px;
+    font-weight: bold;
+    color: #111;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__quitar {
+    grid-area: quitar;
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__stock,
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__actual {
+    color: rgba(30, 58, 95, 0.75);
+  }
+
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__actual,
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__quitar {
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* La etiqueta queda arriba de cada campo y los campos alineados */
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__cantidad,
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__costo,
+  .tabla-contenedor > .tabla.tabla-compra tbody tr td.tabla-compra__nuevo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 4px;
+    font-weight: bold;
+    color: var(--titulo);
+    overflow-wrap: normal;
+  }
+
+  .tabla-compra__solo-lista {
+    display: inline;
+  }
+
+  .tabla-compra .tabla-compra__campo {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 4px;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  .tabla-compra .tabla__eliminar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    color: var(--peligro);
+  }
+}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import EncabezadoPagina from "../../components/EncabezadoPagina";
 import BarraBusqueda from "../../components/BarraBusqueda";
 import TablaVenta from "../../components/TablaVenta";
@@ -35,6 +35,7 @@ export default function RegistroVentas() {
   const [aviso, setAviso] = useState({ mensaje: "", tipo: "error" });
   // Evita doble clic mientras se espera al backend (un doble clic en Registrar duplicaría la venta)
   const [ocupado, setOcupado] = useState(false);
+  const listaRef = useRef(null);
 
   const mostrarError = (e) => setAviso({ mensaje: e.message, tipo: "error" });
 
@@ -69,6 +70,12 @@ export default function RegistroVentas() {
     };
   }, [busqueda]);
 
+  // Al agregar un producto, la lista vuelve al inicio, donde queda el nuevo
+  useEffect(() => {
+    const lista = listaRef.current;
+    if (lista) lista.scrollTop = 0;
+  }, [productosVenta.length]);
+
   // Suma el producto a la venta (o aumenta su cantidad si ya estaba)
   const incorporarProducto = (encontrado) => {
     const yaAgregado = productosVenta.find((p) => p.id === encontrado.id);
@@ -86,8 +93,8 @@ export default function RegistroVentas() {
         )
       );
     } else {
+      // El producto nuevo va al inicio de la lista
       setProductosVenta([
-        ...productosVenta,
         {
           id: encontrado.id,
           codigo: encontrado.codigo,
@@ -95,6 +102,7 @@ export default function RegistroVentas() {
           precio: encontrado.precio,
           cantidad: 1,
         },
+        ...productosVenta,
       ]);
     }
     setBusqueda("");
@@ -242,28 +250,30 @@ export default function RegistroVentas() {
         onElegir={elegirSugerencia}
       />
       <h2 className="ventas__subtitulo">Productos seleccionados</h2>
-      <div className="ventas__lista">
+      <div className="ventas__lista" ref={listaRef}>
         <TablaVenta
           productos={productosVenta}
           onEliminar={eliminarProducto}
           onCambiarCantidad={cambiarCantidad}
         />
       </div>
-      <TotalVenta etiqueta="TOTAL" monto={total} destacado />
-      <MetodoPago
-        opciones={["Efectivo"]}
-        seleccionado={metodoPago}
-        onCambiar={setMetodoPago}
-      />
-      <CampoImporte
-        etiqueta="Importe recibido"
-        valor={importeRecibido}
-        onCambio={setImporteRecibido}
-      />
-      <TotalVenta etiqueta="Cambio" monto={cambio} />
-      <div className="ventas__acciones">
-        <BotonAccion texto="Registrar venta" variante="verde" onClick={registrarVenta} />
-        <BotonAccion texto="Cancelar venta" variante="naranja" onClick={cancelarVenta} />
+      <div className="ventas__resumen">
+        <TotalVenta etiqueta="TOTAL" monto={total} destacado />
+        <MetodoPago
+          opciones={["Efectivo"]}
+          seleccionado={metodoPago}
+          onCambiar={setMetodoPago}
+        />
+        <CampoImporte
+          etiqueta="Importe recibido"
+          valor={importeRecibido}
+          onCambio={setImporteRecibido}
+        />
+        <TotalVenta etiqueta="Cambio" monto={cambio} />
+        <div className="ventas__acciones">
+          <BotonAccion texto="Registrar venta" variante="verde" onClick={registrarVenta} />
+          <BotonAccion texto="Cancelar venta" variante="naranja" onClick={cancelarVenta} />
+        </div>
       </div>
     </>
   );
